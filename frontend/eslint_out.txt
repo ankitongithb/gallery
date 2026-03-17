@@ -1,0 +1,21 @@
+[0m[0m
+[0m[4mC:\Users\Ankit\Desktop\gallery\frontend\src\components\BottomNav.jsx[24m[0m
+[0m  [2m12:40[22m  [31merror[39m  'Icon' is defined but never used  [2mno-unused-vars[22m[0m
+[0m[0m
+[0m[4mC:\Users\Ankit\Desktop\gallery\frontend\src\components\Navbar.jsx[24m[0m
+[0m  [2m6:11[22m  [31merror[39m  'user' is assigned a value but never used. Allowed unused vars must match /^[A-Z_]/u  [2mno-unused-vars[22m[0m
+[0m[0m
+[0m[4mC:\Users\Ankit\Desktop\gallery\frontend\src\components\Sidebar.jsx[24m[0m
+[0m  [2m95:45[22m  [31merror[39m  Parsing error: Expecting Unicode escape sequence \uXXXX[0m
+[0m[0m
+[0m[4mC:\Users\Ankit\Desktop\gallery\frontend\src\context\AuthContext.jsx[24m[0m
+[0m  [2m53:14[22m  [31merror[39m  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components  [2mreact-refresh/only-export-components[22m[0m
+[0m[0m
+[0m[4mC:\Users\Ankit\Desktop\gallery\frontend\src\pages\ClothingSizePage.jsx[24m[0m
+[0m  [2m100:37[22m  [31merror[39m  Parsing error: Expecting Unicode escape sequence \uXXXX[0m
+[0m[0m
+[0m[4mC:\Users\Ankit\Desktop\gallery\frontend\src\pages\DashboardPage.jsx[24m[0m
+[0m  [2m87:38[22m  [31merror[39m  Parsing error: Expecting Unicode escape sequence \uXXXX[0m
+[0m[0m
+[0m[31m[1m✖ 6 problems (6 errors, 0 warnings)[22m[39m[0m
+[0m[31m[1m[22m[39m[0m

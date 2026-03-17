@@ -1,0 +1,321 @@
+@import "tailwindcss";
+@config "../tailwind.config.js";
+
+/* ──────── Import Google Font ──────── */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+:root {
+  color-scheme: dark;
+  --color-primary: 99 102 241;
+  --color-surface: 17 17 39;
+}
+
+/* ──────── Scrollbar ──────── */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(99, 102, 241, 0.3) transparent;
+}
+*::-webkit-scrollbar { width: 5px; height: 5px; }
+*::-webkit-scrollbar-track { background: transparent; }
+*::-webkit-scrollbar-thumb {
+  background: rgba(99, 102, 241, 0.3);
+  border-radius: 20px;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: rgba(99, 102, 241, 0.5);
+}
+
+/* ──────── Base ──────── */
+body {
+  @apply bg-dark-950 text-white font-sans antialiased;
+  margin: 0;
+  overflow-x: hidden;
+}
+
+/* ──────── Glass ──────── */
+.glass {
+  background: rgba(17, 17, 39, 0.65);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(99, 102, 241, 0.08);
+}
+
+.glass-card {
+  background: rgba(17, 17, 39, 0.6);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(99, 102, 241, 0.1);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-card:hover {
+  border-color: rgba(99, 102, 241, 0.25);
+  transform: translateY(-2px);
+  box-shadow:
+    0 8px 32px rgba(99, 102, 241, 0.08),
+    0 0 0 1px rgba(99, 102, 241, 0.05);
+}
+
+/* ──────── Buttons ──────── */
+.btn-primary {
+  @apply bg-gradient-to-r from-primary-600 to-primary-500 hover:from-primary-500 hover:to-primary-400
+         text-white font-semibold px-5 py-2.5 rounded-xl
+         transition-all duration-300 active:scale-[0.97]
+         shadow-lg shadow-primary-600/20 hover:shadow-primary-500/30;
+}
+
+.btn-danger {
+  @apply bg-gradient-to-r from-red-600 to-red-500 hover:from-red-500 hover:to-red-400
+         text-white font-semibold px-5 py-2.5 rounded-xl
+         transition-all duration-300 active:scale-[0.97]
+         shadow-lg shadow-red-600/20;
+}
+
+.btn-ghost {
+  @apply text-gray-400 hover:text-white hover:bg-white/[0.06]
+         px-5 py-2.5 rounded-xl transition-all duration-300
+         border border-transparent hover:border-white/10;
+}
+
+/* ──────── Inputs ──────── */
+.input-field {
+  @apply w-full bg-dark-800/80 border border-white/[0.08] rounded-xl
+         px-4 py-3 text-white placeholder-gray-500/70
+         focus:outline-none focus:border-primary-500/50
+         transition-all duration-300;
+}
+.input-field:focus {
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1), 0 0 20px rgba(99, 102, 241, 0.05);
+  background: rgba(17, 17, 39, 0.9);
+}
+
+/* ──────── Sidebar ──────── */
+.sidebar-item {
+  @apply flex items-center gap-3 px-4 py-3 rounded-xl
+         text-gray-400 hover:text-white cursor-pointer
+         transition-all duration-300;
+}
+
+.sidebar-item:hover {
+  @apply bg-white/[0.04] text-white;
+}
+
+.sidebar-item.active {
+  @apply bg-primary-600/15 text-white font-medium;
+  box-shadow: inset 3px 0 0 #6366f1;
+}
+
+/* ──────── Typography ──────── */
+.page-title {
+  @apply text-2xl sm:text-3xl font-bold text-white mb-6;
+}
+
+/* ──────── Stat Card ──────── */
+.stat-card {
+  @apply rounded-2xl p-5 sm:p-6 flex items-center gap-4;
+  background: rgba(17, 17, 39, 0.6);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(99, 102, 241, 0.1);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.stat-card:hover {
+  border-color: rgba(99, 102, 241, 0.25);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px rgba(99, 102, 241, 0.08), 0 0 0 1px rgba(99, 102, 241, 0.05);
+}
+
+/* ──────── Modal ──────── */
+.modal-overlay {
+  @apply fixed inset-0 z-50 flex items-center justify-center p-4;
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  animation: fadeIn 0.2s ease;
+}
+
+.modal-content {
+  @apply rounded-3xl p-6 sm:p-8 w-full max-w-md relative;
+  background: rgba(17, 17, 39, 0.95);
+  border: 1px solid rgba(99, 102, 241, 0.15);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  box-shadow: 0 8px 32px rgba(99, 102, 241, 0.08);
+  animation: scaleIn 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ──────── Tags / Badges ──────── */
+.tag {
+  @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-medium;
+  background: rgba(99, 102, 241, 0.12);
+  color: #a5b4fc;
+  border: 1px solid rgba(99, 102, 241, 0.15);
+}
+
+/* ──────── Floating Action Button ──────── */
+.fab {
+  @apply fixed z-40 flex items-center justify-center
+         w-14 h-14 rounded-full
+         bg-gradient-to-br from-primary-500 to-primary-700
+         text-white shadow-xl shadow-primary-600/30
+         transition-all duration-300 active:scale-90;
+  bottom: 6rem;
+  right: 1.25rem;
+}
+.fab:hover {
+  transform: scale(1.08);
+  box-shadow: 0 8px 30px rgba(99, 102, 241, 0.4);
+}
+
+@media (min-width: 1024px) {
+  .fab {
+    bottom: 2rem;
+    right: 2rem;
+  }
+}
+
+/* ──────── Bottom Nav ──────── */
+.bottom-nav {
+  @apply flex items-center justify-around z-30
+         py-2 px-1 shrink-0 mt-auto w-full;
+  background: rgba(10, 10, 26, 0.92);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border-top: 1px solid rgba(99, 102, 241, 0.08);
+}
+
+.bottom-nav-item {
+  @apply flex flex-col items-center gap-0.5 px-3 py-1.5
+         text-gray-500 transition-all duration-300 rounded-xl;
+  min-width: 60px;
+}
+
+.bottom-nav-item:hover {
+  @apply text-gray-300;
+}
+
+.bottom-nav-item.active {
+  @apply text-primary-400;
+}
+
+.bottom-nav-item.active .bottom-nav-dot {
+  @apply opacity-100 scale-100;
+}
+
+.bottom-nav-dot {
+  @apply w-1 h-1 rounded-full bg-primary-400
+         opacity-0 scale-0
+         transition-all duration-300;
+}
+
+/* ──────── Gallery Grid ──────── */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 4px;
+}
+@media (min-width: 640px) {
+  .gallery-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+  }
+}
+@media (min-width: 768px) {
+  .gallery-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+  }
+}
+@media (min-width: 1024px) {
+  .gallery-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+  }
+}
+@media (min-width: 1280px) {
+  .gallery-grid {
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+  }
+}
+
+/* ──────── Lightbox ──────── */
+.lightbox {
+  @apply fixed inset-0 z-50 flex items-center justify-center;
+  background: rgba(0, 0, 0, 0.92);
+  backdrop-filter: blur(12px);
+  animation: fadeIn 0.25s ease;
+}
+
+.lightbox img {
+  max-width: 92vw;
+  max-height: 85vh;
+  object-fit: contain;
+  border-radius: 12px;
+  animation: scaleIn 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ──────── Animations ──────── */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.92); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.shimmer {
+  background: linear-gradient(90deg, rgba(26,26,53,1) 25%, rgba(36,36,72,1) 50%, rgba(26,26,53,1) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+/* ──────── Utilities ──────── */
+.gradient-text {
+  background-clip: text;
+  color: transparent;
+  background-image: linear-gradient(to right, var(--color-primary-400, #818cf8), var(--color-violet-400, #a78bfa));
+}
+
+.gradient-border {
+  border: 1px solid transparent;
+  background-clip: padding-box;
+  position: relative;
+}
+.gradient-border::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.3), rgba(139, 92, 246, 0.1));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* ──────── Page transition ──────── */
+.page-enter {
+  animation: slideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* ──────── Mobile bottom padding for pages ──────── */
+@media (max-width: 1023px) {
+  .page-content {
+    padding-bottom: 5rem;
+  }
+}
